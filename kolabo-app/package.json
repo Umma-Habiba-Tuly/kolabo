@@ -1,0 +1,14 @@
+{
+  "name": "kolabo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kolabo: creator and business deals with payments held by the platform (simulated).",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/app.js",
+    "test": "node --test --test-force-exit tests/app.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.0.6"
+  }
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Kolabo web application
+After=network.target
+
+[Service]
+User=kolabo
+Group=kolabo
+WorkingDirectory=/opt/kolabo/kolabo-app
+EnvironmentFile=/etc/kolabo.env
+ExecStart=/usr/bin/node server/app.js
+Restart=always
+RestartSec=3
+
+# The app may write only to its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/kolabo
+
+[Install]
+WantedBy=multi-user.target
